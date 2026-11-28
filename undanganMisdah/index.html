@@ -1,0 +1,1249 @@
+﻿<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIKAHFIKS</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Bebas Neue (Netflix Display) & Plus Jakarta Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        nfBlack: '#141414',
+                        nfDark: '#000000',
+                        nfCard: '#181818',
+                        nfCardHover: '#232323',
+                        nfRed: '#E50914',
+                        nfRedDark: '#B81D24',
+                        nfGray: '#B3B3B3',
+                        nfGreen: '#46d369'
+                    },
+                    fontFamily: {
+                        display: ['"Bebas Neue"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+	body.intro-locked {
+            overflow: hidden;
+        }
+        body {
+            background-color: #141414;
+            color: #FFFFFF;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar ala Netflix */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #141414;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E50914;
+        }
+
+        /* Netflix Logo Arc Effect */
+        .nf-logo-text {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.06em;
+            text-shadow: 0 4px 20px rgba(229, 9, 20, 0.45);
+        }
+
+        /* Intro Animation Keyframes */
+        @keyframes netflixZoomN {
+            0% {
+                transform: scale(0.75);
+                opacity: 0;
+            }
+            18% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            68% {
+                opacity: 1;
+                transform: scale(1.18);
+                filter: brightness(1.15);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(14);
+                filter: brightness(1.8) blur(4px);
+            }
+        }
+
+        @keyframes ribbonDraw {
+            0% {
+                transform: scaleY(0);
+                opacity: 0;
+            }
+            100% {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes ribbonSweep {
+            0% {
+                transform: scaleY(0);
+                opacity: 0;
+            }
+            35% {
+                transform: scaleY(1);
+                opacity: 0.9;
+            }
+            75% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: scaleY(1.3);
+                opacity: 0;
+            }
+        }
+
+        .animate-nf-intro-n {
+            animation: netflixZoomN 3.3s cubic-bezier(0.32, 0, 0.2, 1) forwards;
+        }
+
+        .n-ribbon-left {
+            transform-origin: bottom;
+            animation: ribbonDraw 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        .n-ribbon-diag {
+            transform-origin: top left;
+            animation: ribbonDraw 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) 0.18s both;
+        }
+
+        .n-ribbon-right {
+            transform-origin: bottom;
+            animation: ribbonDraw 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both;
+        }
+
+        .ribbon-bar {
+            animation: ribbonSweep 3.2s ease-in-out forwards;
+        }
+
+        /* Top 10 SVG Number Outline */
+        .top10-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 9.5rem;
+            line-height: 0.8;
+            color: #141414;
+            -webkit-text-stroke: 3px #595959;
+            user-select: none;
+            transition: all 0.3s ease;
+        }
+        .top10-card:hover .top10-number {
+            -webkit-text-stroke: 3px #E50914;
+            transform: scale(1.05);
+        }
+
+        /* Hero Vignette Gradients */
+        .hero-vignette-bottom {
+            background: linear-gradient(180deg, rgba(20,20,20,0) 0%, rgba(20,20,20,0.6) 65%, #141414 100%);
+        }
+        .hero-vignette-left {
+            background: linear-gradient(90deg, rgba(20,20,20,0.92) 0%, rgba(20,20,20,0.45) 55%, rgba(20,20,20,0) 100%);
+        }
+
+        /* Card Hover Transition */
+        .nf-card-zoom {
+            transition: transform 0.35s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.35s ease;
+        }
+        .nf-card-zoom:hover {
+            transform: scale(1.04);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+            z-index: 20;
+        }
+
+        /* Equalizer animation for music toggle */
+        @keyframes eqBar {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+        .eq-playing span:nth-child(1) { animation: eqBar 0.6s infinite ease-in-out; }
+        .eq-playing span:nth-child(2) { animation: eqBar 0.8s infinite ease-in-out 0.2s; }
+        .eq-playing span:nth-child(3) { animation: eqBar 0.5s infinite ease-in-out 0.1s; }
+    </style>
+</head>
+<body class="intro-locked bg-nfBlack text-white antialiased selection:bg-nfRed selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- 1. INTRO & GATEWAY SCREEN (PEMBUKAAN IKONIK HURUF N BESAR)            -->
+    <!-- ===================================================================== -->
+    <div id="intro-overlay" class="fixed inset-0 z-50 bg-black flex flex-col items-center justify-center overflow-hidden transition-opacity duration-700">
+        
+        <!-- Efek Spektrum Garis Vertikal Warna-Warni Khas Intro Netflix -->
+        <div id="intro-ribbons" class="hidden absolute inset-0 pointer-events-none flex justify-center items-center gap-1 sm:gap-2.5 opacity-85">
+            <div class="w-1 sm:w-2 h-full bg-gradient-to-b from-transparent via-nfRed to-transparent ribbon-bar" style="animation-delay: 0.05s"></div>
+            <div class="w-2 sm:w-5 h-full bg-gradient-to-b from-transparent via-rose-700 to-transparent ribbon-bar" style="animation-delay: 0.15s"></div>
+            <div class="w-1 sm:w-2 h-full bg-gradient-to-b from-transparent via-amber-500/70 to-transparent ribbon-bar" style="animation-delay: 0.25s"></div>
+            <div class="w-3 sm:w-7 h-full bg-gradient-to-b from-transparent via-red-800 to-transparent ribbon-bar" style="animation-delay: 0.1s"></div>
+            <div class="w-1.5 sm:w-3 h-full bg-gradient-to-b from-transparent via-nfRed to-transparent ribbon-bar" style="animation-delay: 0.3s"></div>
+            <div class="w-2.5 sm:w-5 h-full bg-gradient-to-b from-transparent via-purple-800/60 to-transparent ribbon-bar" style="animation-delay: 0.22s"></div>
+            <div class="w-3 sm:w-6 h-full bg-gradient-to-b from-transparent via-red-700 to-transparent ribbon-bar" style="animation-delay: 0.18s"></div>
+            <div class="w-1 sm:w-2.5 h-full bg-gradient-to-b from-transparent via-nfRed to-transparent ribbon-bar" style="animation-delay: 0.12s"></div>
+        </div>
+
+        <!-- Radial Red Glow -->
+        <div id="intro-glow" class="hidden absolute w-[320px] h-[320px] sm:w-[560px] sm:h-[560px] bg-nfRed/30 rounded-full blur-[110px] pointer-events-none"></div>
+
+        <!-- Step A: Minimalist Tap-to-Open Screen (agar Audio Synthesizer tidak diblokir browser) -->
+        <div id="intro-gate" class="relative z-10 text-center px-6 max-w-md mx-auto flex flex-col items-center">
+            <div class="mb-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs tracking-widest uppercase text-nfGray">
+                <span class="w-2 h-2 rounded-full bg-nfRed animate-ping"></span>
+                Undangan Eksklusif
+            </div>
+            <h1 class="nf-logo-text text-5xl sm:text-6xl text-nfRed mb-2 tracking-wider">NIKAHFIKS</h1>
+            <p class="text-sm sm:text-base text-nfGray mb-6">
+                Kepada Yth. <span id="guest-name-display" class="text-white font-semibold">Tamu Undangan Spesial</span>
+            </p>
+            
+            <button id="btn-start-intro" class="group relative inline-flex items-center gap-3 bg-nfRed hover:bg-nfRedDark text-white font-bold px-8 py-4 rounded-md text-base sm:text-lg shadow-[0_0_30px_rgba(229,9,20,0.5)] transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer">
+                <i data-lucide="play" class="w-5 h-5 fill-white"></i>
+                <span>Buka Undangan</span>
+            </button>
+            <p class="text-[11px] text-neutral-500 mt-4 flex items-center gap-1.5">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Aktifkan suara untuk pengalaman sinematik terbaik
+            </p>
+        </div>
+
+        <!-- Step B: Animasi Huruf "N" Besar Ikonik ("TA-DUM") -->
+        <div id="intro-animation-stage" class="hidden relative z-10 flex flex-col items-center justify-center w-full h-full">
+            <div id="nikahfiks-n-logo" class="w-36 h-56 sm:w-48 sm:h-72 md:w-56 md:h-80 flex items-center justify-center select-none drop-shadow-[0_0_45px_rgba(229,9,20,0.85)]">
+                <svg viewBox="0 0 180 280" class="w-full h-full overflow-visible" aria-label="N">
+                    <defs>
+                        <linearGradient id="nfRibbonLeft" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#B81D24" />
+                            <stop offset="100%" stop-color="#8A0E14" />
+                        </linearGradient>
+                        <linearGradient id="nfRibbonRight" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#8A0E14" />
+                            <stop offset="100%" stop-color="#B81D24" />
+                        </linearGradient>
+                        <linearGradient id="nfRibbonCenter" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#FF1E27" />
+                            <stop offset="50%" stop-color="#E50914" />
+                            <stop offset="100%" stop-color="#C20710" />
+                        </linearGradient>
+                        <filter id="nShadow" x="-25%" y="-15%" width="150%" height="130%">
+                            <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#000000" flood-opacity="0.85" />
+                        </filter>
+                    </defs>
+                    <!-- Pita Vertikal Kiri -->
+                    <polygon points="12,10 56,10 56,270 12,276" fill="url(#nfRibbonLeft)" class="n-ribbon-left" />
+                    <!-- Pita Vertikal Kanan -->
+                    <polygon points="124,10 168,10 168,276 124,270" fill="url(#nfRibbonRight)" class="n-ribbon-right" />
+                    <!-- Pita Diagonal Tengah Menyala (dengan bayangan kedalaman 3D) -->
+                    <polygon points="12,10 56,10 168,276 124,270" fill="url(#nfRibbonCenter)" filter="url(#nShadow)" class="n-ribbon-diag" />
+                </svg>
+            </div>
+            <button id="btn-skip-intro" class="absolute bottom-8 right-8 px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded text-xs font-semibold tracking-wider uppercase text-white/80 transition cursor-pointer">
+                Lewati Intro &rarr;
+            </button>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. MAIN CONTENT (NETFLIX UI STYLE)                                    -->
+    <!-- ===================================================================== -->
+    <div id="main-app" class="opacity-0 transition-opacity duration-1000">
+        
+        <!-- TOP NAVBAR -->
+        <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-colors duration-300 bg-gradient-to-b from-black/90 via-black/60 to-transparent">
+            <div class="max-w-7xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+                <div class="flex items-center gap-6">
+                    <a href="#hero" class="nf-logo-text text-3xl sm:text-4xl text-nfRed tracking-wider">NIKAHFIKS</a>
+                    <nav class="hidden md:flex items-center gap-5 text-sm font-medium text-neutral-300">
+                        <a href="#hero" class="text-white font-semibold hover:text-white transition">Beranda</a>
+                        <a href="#episodes" class="hover:text-white transition">Acara</a>
+                        <a href="#cast" class="hover:text-white transition">Mempelai</a>
+                        <a href="#gallery" class="hover:text-white transition">Galeri</a>
+                        <a href="#lovestory" class="hover:text-white transition">Kisah Cinta</a>
+                        <a href="#rsvp" class="hover:text-white transition">RSVP & Ucapan</a>
+                    </nav>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/10 border border-white/15 text-[11px] font-bold tracking-widest text-neutral-200">
+                        <span class="text-nfRed font-black">N</span> ORIGINAL
+                    </span>
+
+                    <!-- Music Control Button -->
+                    <button id="btn-toggle-music" title="Putar / Hentikan Musik Latar" class="flex items-center gap-2 px-3 py-2 rounded-full bg-black/60 hover:bg-white/15 border border-white/25 text-xs font-medium transition cursor-pointer">
+                        <div id="music-eq" class="flex items-end gap-0.5 h-3.5">
+                            <span class="w-0.5 h-1.5 bg-nfRed rounded-full"></span>
+                            <span class="w-0.5 h-3 bg-nfRed rounded-full"></span>
+                            <span class="w-0.5 h-2 bg-nfRed rounded-full"></span>
+                        </div>
+                        <span id="music-label" class="hidden sm:inline">Musik Off</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- HERO BANNER (FEATURED WEDDING) -->
+        <section id="hero" class="relative min-h-[92vh] sm:min-h-[95vh] flex items-end pb-14 sm:pb-20 pt-40 sm:pt-28 overflow-hidden">
+            <!-- Background Romantic Visual -->
+            <div class="absolute inset-0 z-0">
+                <img id="hero-bg-img" 
+                     src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80" 
+                     onerror="this.src='https://placehold.co/1920x1080/181818/E50914?text=NIKAHFIKS+SPECIAL'"
+                     alt="Foto Prewedding Mempelai" 
+                     class="w-full h-full object-cover object-center scale-105 brightness-75">
+                <div class="absolute inset-0 hero-vignette-left"></div>
+                <div class="absolute inset-0 hero-vignette-bottom"></div>
+            </div>
+
+            <!-- Hero Content -->
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 w-full">
+                <div class="max-w-2xl">
+                    <!-- NIKAHFIKS ORIGINAL Badge -->
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="font-display text-2xl sm:text-3xl text-nfRed font-black leading-none">N</span>
+                        <span class="text-xs sm:text-sm font-bold tracking-[0.35em] text-neutral-200 uppercase">SERIES • NIKAHFIKS</span>
+                    </div>
+
+                    <!-- Big Couple Title -->
+                    <h1 id="hero-title" class="font-display text-5xl sm:text-7xl md:text-8xl text-white leading-[0.95] tracking-wide mb-4 drop-shadow-lg">
+                        TAUFIQ & MISDAH: <span class="text-nfRed">FOREVER BEGINS</span>
+                    </h1>
+
+                    <!-- Netflix Metadata Row -->
+                    <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-semibold mb-4">
+                        <span class="text-nfGreen font-bold">99% Match</span>
+                        <span id="hero-year" class="text-neutral-300">2027</span>
+                        <span class="px-1.5 py-0.5 border border-neutral-500 text-neutral-200 text-[11px] rounded-sm">SU</span>
+                        <span class="text-neutral-300">1 Season (Seumur Hidup)</span>
+                        <span class="px-1.5 py-0.5 border border-neutral-600 text-neutral-300 text-[10px] rounded-sm">4K Ultra HD</span>
+                        <span class="px-1.5 py-0.5 border border-neutral-600 text-neutral-300 text-[10px] rounded-sm">Dolby Atmos</span>
+                    </div>
+
+                    <!-- Poetic Synopsis -->
+                   <p id="hero-synopsis" class="text-sm sm:text-base text-neutral-200 leading-relaxed mb-6 sm:line-clamp-none drop-shadow">
+    "Di antara tanda-tanda (kebesaran)-Nya ialah bahwa Dia menciptakan pasangan-pasangan untukmu dari (jenis) dirimu sendiri agar kamu 
+    merasa tenteram kepadanya. Dia menjadikan di antaramu rasa cinta dan kasih sayang. Sesungguhnya pada yang demikian itu benar-benar 
+    terdapat tanda-tanda (kebesaran Allah) bagi kaum yang berpikir." <br>(Q.S Ar-Rum 21)
+</p>
+                    <!-- Live Countdown Strip -->
+                    <div class="inline-flex items-center gap-3 sm:gap-5 bg-black/65 backdrop-blur-md border border-white/15 rounded-lg px-4 py-2.5 mb-7">
+                        <div class="text-center">
+                            <span id="cd-days" class="block font-display text-2xl sm:text-3xl text-nfRed leading-none">00</span>
+                            <span class="text-[10px] uppercase tracking-wider text-nfGray">Hari</span>
+                        </div>
+                        <span class="text-neutral-600 font-bold">:</span>
+                        <div class="text-center">
+                            <span id="cd-hours" class="block font-display text-2xl sm:text-3xl text-white leading-none">00</span>
+                            <span class="text-[10px] uppercase tracking-wider text-nfGray">Jam</span>
+                        </div>
+                        <span class="text-neutral-600 font-bold">:</span>
+                        <div class="text-center">
+                            <span id="cd-mins" class="block font-display text-2xl sm:text-3xl text-white leading-none">00</span>
+                            <span class="text-[10px] uppercase tracking-wider text-nfGray">Menit</span>
+                        </div>
+                        <span class="text-neutral-600 font-bold">:</span>
+                        <div class="text-center">
+                            <span id="cd-secs" class="block font-display text-2xl sm:text-3xl text-white leading-none">00</span>
+                            <span class="text-[10px] uppercase tracking-wider text-nfGray">Detik</span>
+                        </div>
+                        <div class="hidden sm:block pl-3 border-l border-white/15 text-left">
+                            <p class="text-[11px] text-nfGray">Tayang Perdana</p>
+                            <p id="hero-date-text" class="text-xs font-bold text-white">Sabtu, 17 Juli 2027</p>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                        <button id="btn-save-calendar" class="flex items-center justify-center gap-2.5 bg-white hover:bg-neutral-200 text-black font-bold px-6 py-3 rounded text-sm sm:text-base transition transform active:scale-95 cursor-pointer">
+                            <i data-lucide="calendar-plus" class="w-5 h-5 fill-black text-white"></i>
+                            <span>Simpan Tanggal</span>
+                        </button>
+                        <a href="#episodes" class="flex items-center justify-center gap-2.5 bg-neutral-600/75 hover:bg-neutral-600 text-white font-bold px-6 py-3 rounded text-sm sm:text-base backdrop-blur-sm transition transform active:scale-95">
+                            <i data-lucide="info" class="w-5 h-5"></i>
+                            <span>Detail Acara</span>
+                        </a>
+                        <button id="btn-open-gift" class="flex items-center justify-center gap-2 bg-nfRed/90 hover:bg-nfRed text-white font-semibold px-5 py-3 rounded text-sm sm:text-base transition transform active:scale-95 cursor-pointer">
+                            <i data-lucide="gift" class="w-5 h-5"></i>
+                            <span>Amplop Digital</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAIN CONTENT ROWS -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-8 space-y-16 sm:space-y-24 pb-24 -mt-4 relative z-20">
+
+            <!-- ============================================================= -->
+            <!-- SECTION 1: EPISODES — RANGKAIAN ACARA                         -->
+            <!-- ============================================================= -->
+            <section id="episodes" class="scroll-mt-24">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+                    <div>
+                        <div class="flex items-center gap-2 text-nfRed text-xs font-bold tracking-widest uppercase mb-1">
+                            <i data-lucide="film" class="w-4 h-4"></i> Season 1 • 1 Episodes
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Episodes — Rangkaian Acara</h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Episode 1: Akad Nikah Dan Resepsi Pernikahan -->
+                    <article class="bg-nfCard hover:bg-nfCardHover border border-white/10 rounded-xl overflow-hidden transition-all duration-300 flex flex-col sm:flex-row group">
+                        <div class="relative sm:w-56 h-48 sm:h-auto shrink-0 overflow-hidden">
+                            <img src="ini.jpg" 
+                                 onerror="this.src='https://placehold.co/600x400/222/fff?text=Episode+1+Akad'"
+                                 alt="Akad Nikah Dan Resepsi Pernikahan" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                            <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                                <span class="w-11 h-11 rounded-full bg-black/70 border border-white/60 flex items-center justify-center">
+                                    <i data-lucide="heart" class="w-5 h-5 text-nfRed fill-nfRed"></i>
+                                </span>
+                            </div>
+                            <span class="absolute top-3 left-3 bg-black/80 px-2 py-0.5 rounded text-[11px] font-bold tracking-wider">EPISODE 1</span>
+                        </div>
+
+                        <div class="p-5 sm:p-6 flex flex-col justify-between flex-1">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <h3 class="text-lg sm:text-xl font-bold text-white">1. Akad Nikah Dan Resepsi Pernikahan</h3>
+                                    <span class="text-xs font-semibold text-nfGray bg-white/10 px-2 py-0.5 rounded">60m</span>
+                                </div>
+                                <p id="akad-datetime" class="text-xs font-semibold text-nfGreen mb-3">Sabtu, 17 Juli 2027 • 08.00 WIB s/d Selesai </p>
+                                <p class="text-xs sm:text-sm text-nfGray leading-relaxed mb-4">
+                                    Momen sakral pengucapan janji suci pernikahan di hadapan keluarga besar dan saksi, mengikat dua hati dalam ikatan yang sah dan penuh berkah.
+                                </p>
+                            </div>
+                            <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+   			 <!-- Menghapus 'truncate' agar teks tidak terpotong, menambahkan flex-1 agar alamat bisa melebar -->
+   			 <div class="text-xs text-neutral-300 flex-1 min-w-0">
+      			  <i data-lucide="map-pin" class="w-3.5 h-3.5 inline text-nfRed mr-1"></i>
+       			 <!-- Ditambahkan break-words agar jika sangat panjang tidak merusak layout -->
+       			 <span id="akad-venue-name" class="break-words">Simpang Kerang, jl Demokrasi Gang Mufakat</span>
+    			</div>
+  			  <!-- Tombol Google Maps (ditambahkan shrink-0 agar ukurannya tidak mengecil atau penyok) -->
+  			  <a id="akad-maps-link" href="https://www.google.com/maps/@2.9850572,99.0859989,16z/data=!5m1!1e4?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" 
+      			 target="_blank" 
+      			 class="flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white rounded text-xs transition duration-300 shrink-0 self-start sm:self-auto">
+      			  <i data-lucide="navigation" class="w-3.5 h-3.5"></i> Google Maps
+   			 </a>
+			</div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+
+            <!-- ============================================================= -->
+            <!-- SECTION 2: CAST & CREW — PROFIL MEMPELAI                      -->
+            <!-- ============================================================= -->
+            <section id="cast" class="scroll-mt-24">
+                <div class="mb-6">
+                    <span class="text-nfRed text-xs font-bold tracking-widest uppercase">Starring</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Cast & Crew — Profil Mempelai</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Groom Card -->
+                    <div class="bg-nfCard border border-white/10 rounded-xl p-6 flex flex-col sm:flex-row items-center gap-6 nf-card-zoom">
+                        <img src="t.jpg" 
+                             onerror="this.src='https://placehold.co/400x400/222/fff?text=Mempelai+Pria'"
+                             alt="Mempelai Pria" 
+                             class="w-32 h-32 sm:w-36 sm:h-36 rounded-xl object-cover border-2 border-nfRed/60 shrink-0">
+                        <div class="text-center sm:text-left">
+                            <span class="inline-block px-2.5 py-0.5 rounded bg-nfRed/20 text-nfRed text-[11px] font-bold uppercase tracking-wider mb-2">The Groom • Pemeran Utama Pria</span>
+                            <h3 id="groom-fullname" class="text-2xl font-extrabold text-white mb-1">Taufiqrrahman Hamid</h3>
+                            <p id="groom-parents" class="text-xs sm:text-sm text-nfGray mb-3">
+                                Putra pertama dari Bapak Abdul Hamid & Ibu Juliani
+                            </p>
+                            <a id="groom-ig-link" href="https://instagram.com/taufiq" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full transition">
+    <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-nfRed shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+    </svg>
+    <span id="groom-ig-handle">@taufiq</span>
+</a>
+                        </div>
+                    </div>
+
+                    <!-- Bride Card -->
+                    <div class="bg-nfCard border border-white/10 rounded-xl p-6 flex flex-col sm:flex-row items-center gap-6 nf-card-zoom">
+                        <img src="m.jpg" 
+                             onerror="this.src='https://placehold.co/400x400/222/fff?text=Mempelai+Wanita'"
+                             alt="Mempelai Wanita" 
+                             class="w-32 h-32 sm:w-36 sm:h-36 rounded-xl object-cover border-2 border-nfRed/60 shrink-0">
+                        <div class="text-center sm:text-left">
+                            <span class="inline-block px-2.5 py-0.5 rounded bg-nfRed/20 text-nfRed text-[11px] font-bold uppercase tracking-wider mb-2">The Bride • Pemeran Utama Wanita</span>
+                            <h3 id="bride-fullname" class="text-2xl font-extrabold text-white mb-1">Misdah Parapat, S.Kom</h3>
+                            <p id="bride-parents" class="text-xs sm:text-sm text-nfGray mb-3">
+                                Putri pertama dari Bapak Mhd.Idris Parapat & Ibu Nursiah Lubis
+                            </p>
+                           <a id="bride-ig-link" href="https://instagram.com/mynameis_mis" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full transition">
+    <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 text-nfRed shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+    </svg>
+    <span id="bride-ig-handle">@mynameis_mis</span>
+</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- SECTION 3: TOP 10 MOMENTS / LOVE STORY TIMELINE               -->
+            <!-- ============================================================= -->
+            <section id="lovestory" class="scroll-mt-24">
+                <div class="mb-6">
+                    <span class="text-nfRed text-xs font-bold tracking-widest uppercase">Trending in Our Hearts</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Top Moments — Perjalanan Kisah Cinta</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Moment 1 -->
+                    <div class="top10-card bg-nfCard border border-white/10 rounded-xl p-5 flex items-center gap-3 overflow-hidden relative group">
+                        <span class="top10-number shrink-0">1</span>
+                        <div class="relative z-10">
+                            <span class="text-[11px] font-bold text-nfRed uppercase">2024 • Pertemuan</span>
+                            <h3 class="font-bold text-base text-white mt-0.5 mb-1">Tatapan Pertama</h3>
+                            <p class="text-xs text-nfGray leading-relaxed">Siang itu secara tak sengaja bertemu di sebuah dagangan kaki lima di taman bunga.</p>
+                        </div>
+                    </div>
+
+                    <!-- Moment 2 -->
+                    <div class="top10-card bg-nfCard border border-white/10 rounded-xl p-5 flex items-center gap-3 overflow-hidden relative group">
+                        <span class="top10-number shrink-0">2</span>
+                        <div class="relative z-10">
+                            <span class="text-[11px] font-bold text-nfRed uppercase">2025 • Komitmen</span>
+                            <h3 class="font-bold text-base text-white mt-0.5 mb-1">Satu Frekuensi</h3>
+                            <p class="text-xs text-nfGray leading-relaxed">Memutuskan berjalan beriringan, saling mendukung mimpi dan tawa setiap hari.</p>
+                        </div>
+                    </div>
+
+                    <!-- Moment 3 -->
+                    <div class="top10-card bg-nfCard border border-white/10 rounded-xl p-5 flex items-center gap-3 overflow-hidden relative group">
+                        <span class="top10-number shrink-0">3</span>
+                        <div class="relative z-10">
+                            <span class="text-[11px] font-bold text-nfRed uppercase">2026 • Lamaran</span>
+                            <h3 class="font-bold text-base text-white mt-0.5 mb-1">She Said Yes!</h3>
+                            <p class="text-xs text-nfGray leading-relaxed">Saat bulan memancarkan cahayanya, sebuah cincin menjadi simbol keseriusan menuju pelaminan.</p>
+                        </div>
+                    </div>
+
+                    <!-- Moment 4 -->
+                    <div class="top10-card bg-nfCard border border-nfRed/40 rounded-xl p-5 flex items-center gap-3 overflow-hidden relative group">
+                        <span class="top10-number shrink-0">4</span>
+                        <div class="relative z-10">
+                            <span class="text-[11px] font-bold text-nfGreen uppercase">2027 • Selamanya</span>
+                            <h3 class="font-bold text-base text-white mt-0.5 mb-1">Hari Bahagia</h3>
+                            <p class="text-xs text-nfGray leading-relaxed">Menyatukan dua keluarga besar dalam ikatan pernikahan suci yang abadi.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- SECTION 4: MORE LIKE THIS — GALERI MOMEN                      -->
+            <!-- ============================================================= -->
+            <section id="gallery" class="scroll-mt-24">
+                <div class="flex items-end justify-between mb-6">
+                    <div>
+                        <span class="text-nfRed text-xs font-bold tracking-widest uppercase">Behind The Scenes</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">More Like This — Galeri Momen</h2>
+                    </div>
+                    <span class="text-xs text-nfGray hidden sm:inline">Klik foto untuk memperbesar</span>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5">
+                    <div class="gallery-item relative aspect-[16/10] rounded-lg overflow-hidden bg-nfCard cursor-pointer nf-card-zoom group" data-caption="Babak Awal Kebersamaan — Prewedding Session I">
+                        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80" alt="Galeri 1" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition p-4 flex items-end justify-between">
+                            <span class="text-xs font-semibold">Prewedding Session I</span>
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-nfRed"></i>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item relative aspect-[16/10] rounded-lg overflow-hidden bg-nfCard cursor-pointer nf-card-zoom group" data-caption="Senja & Janji — Prewedding Session II">
+                        <img src="https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=900&q=80" alt="Galeri 2" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition p-4 flex items-end justify-between">
+                            <span class="text-xs font-semibold">Prewedding Session II</span>
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-nfRed"></i>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item relative aspect-[16/10] rounded-lg overflow-hidden bg-nfCard cursor-pointer nf-card-zoom group" data-caption="Langkah Menuju Pelaminan — Prewedding Session III">
+                        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80" alt="Galeri 3" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition p-4 flex items-end justify-between">
+                            <span class="text-xs font-semibold">Prewedding Session III</span>
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-nfRed"></i>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item relative aspect-[16/10] rounded-lg overflow-hidden bg-nfCard cursor-pointer nf-card-zoom group" data-caption="Tawa Tanpa Jeda — Prewedding Session IV">
+                        <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=900&q=80" alt="Galeri 4" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition p-4 flex items-end justify-between">
+                            <span class="text-xs font-semibold">Prewedding Session IV</span>
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-nfRed"></i>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item relative aspect-[16/10] rounded-lg overflow-hidden bg-nfCard cursor-pointer nf-card-zoom group" data-caption="Cincin & Harapan — Engagement Day">
+                        <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=900&q=80" alt="Galeri 5" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition p-4 flex items-end justify-between">
+                            <span class="text-xs font-semibold">Engagement Day</span>
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-nfRed"></i>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item relative aspect-[16/10] rounded-lg overflow-hidden bg-nfCard cursor-pointer nf-card-zoom group" data-caption="Selamanya Dimulai — Finale Preview">
+                        <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80" alt="Galeri 6" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition p-4 flex items-end justify-between">
+                            <span class="text-xs font-semibold">Finale Preview</span>
+                            <i data-lucide="maximize-2" class="w-4 h-4 text-nfRed"></i>
+                        </div>
+                    </div>
+                </div>
+		<div class="mt-8 flex justify-center">
+                    <button type="button" id="btn-gallery-back-to-cover" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-nfRed text-xs sm:text-sm font-bold text-white border border-white/15 transition cursor-pointer">
+                        <span>Kembali ke Sampul</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ============================================================= -->
+            <!-- SECTION 5: RSVP, UCAPAN PENONTON & AMPLOP DIGITAL             -->
+            <!-- ============================================================= -->
+            <section id="rsvp" class="scroll-mt-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    
+                    <!-- Left: RSVP Form + Digital Gift Card -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-nfCard border border-white/10 rounded-xl p-6 sm:p-7">
+                            <span class="text-nfRed text-xs font-bold tracking-widest uppercase">Audience Reviews & RSVP</span>
+                            <h2 class="text-2xl font-extrabold mt-1 mb-2">Konfirmasi Kehadiran</h2>
+                            <p class="text-xs sm:text-sm text-nfGray mb-5">
+                                Berikan konfirmasi kehadiran serta doa restu terbaik untuk kedua mempelai.
+                            </p>
+
+                            <form id="rsvp-form" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-neutral-300 mb-1.5">Nama Lengkap</label>
+                                    <input type="text" id="rsvp-name" required placeholder="Contoh: Dimas Anggara" class="w-full bg-neutral-900 border border-white/15 focus:border-nfRed rounded-lg px-3.5 py-2.5 text-sm text-white outline-none transition">
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-neutral-300 mb-1.5">Kehadiran</label>
+                                        <select id="rsvp-status" class="w-full bg-neutral-900 border border-white/15 focus:border-nfRed rounded-lg px-3 py-2.5 text-sm text-white outline-none transition">
+                                            <option value="Hadir">✓ Pasti Hadir</option>
+                                            <option value="Tidak Hadir">✕ Berhalangan Hadir</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-neutral-300 mb-1.5">Jumlah Tamu</label>
+                                        <select id="rsvp-guests" class="w-full bg-neutral-900 border border-white/15 focus:border-nfRed rounded-lg px-3 py-2.5 text-sm text-white outline-none transition">
+                                            <option value="1 Orang">1 Orang</option>
+                                            <option value="2 Orang">2 Orang</option>
+                                            <option value="Keluarga">Keluarga (3+)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-neutral-300 mb-1.5">Ucapan & Doa Restu</label>
+                                    <textarea id="rsvp-message" rows="3" required placeholder="Tuliskan harapan dan doa indah untuk Taufiq & Misdah..." class="w-full bg-neutral-900 border border-white/15 focus:border-nfRed rounded-lg px-3.5 py-2.5 text-sm text-white outline-none transition"></textarea>
+                                </div>
+
+                                <button type="submit" class="w-full bg-nfRed hover:bg-nfRedDark text-white font-bold py-3 rounded-lg text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                    <span>Kirim Konfirmasi & Ucapan</span>
+                                </button>
+                            </form>
+                        </div>
+			<!-- Penutup Setelah Mengisi RSVP / Ucapan -->
+                        <div id="rsvp-closing-card" class="hidden bg-gradient-to-b from-nfRed/15 to-nfCard border border-nfRed/40 rounded-xl p-6 text-center space-y-3">
+                            <span class="inline-block px-2.5 py-0.5 rounded bg-nfRed/20 text-nfRed text-[11px] font-bold uppercase tracking-wider">
+                                End Credits • Terima Kasih
+                            </span>
+                            <h3 id="closing-guest-title" class="text-xl font-extrabold text-white">
+                                Ucapan Anda Telah Tayang!
+                            </h3>
+                            <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                                Terima kasih atas doa restu dan waktunya. Kehadiran serta doa Anda adalah kado terindah bagi perjalanan baru kami.
+                            </p>
+                            <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
+                                <a href="#wishes-list" class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition">
+                                    Lihat Daftar Ucapan
+                                </a>
+                                <button type="button" id="btn-back-to-cover" class="px-4 py-2 rounded-lg bg-nfRed hover:bg-nfRedDark text-xs font-bold text-white transition cursor-pointer">
+                                    Kembali ke Sampul
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Amplop Digital Preview Card -->
+                        <div class="bg-gradient-to-br from-neutral-900 to-nfCard border border-nfRed/30 rounded-xl p-6">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-10 h-10 rounded-lg bg-nfRed/20 flex items-center justify-center text-nfRed">
+                                        <i data-lucide="gift" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-bold text-base">Wedding Gift / Amplop Digital</h3>
+                                        <p class="text-xs text-nfGray">Kirim tanda kasih tanpa batas jarak</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button id="btn-open-gift-2" class="w-full mt-2 bg-white/10 hover:bg-white/20 text-white font-semibold py-2.5 rounded-lg text-xs sm:text-sm transition cursor-pointer">
+                                Lihat Nomor Rekening & E-Wallet
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Audience Wishes Feed -->
+                    <div class="lg:col-span-7 bg-nfCard border border-white/10 rounded-xl p-6 sm:p-7 flex flex-col">
+                        <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+                            <div>
+                                <h3 class="text-xl font-bold">Ulasan & Doa Tamu Undangan</h3>
+                                <p class="text-xs text-nfGray">Rating 5.0 ★ dari para sahabat & keluarga</p>
+                            </div>
+                            <span id="wishes-count" class="px-3 py-1 rounded-full bg-nfRed/20 text-nfRed text-xs font-bold">3 Ucapan</span>
+                        </div>
+
+                        <div id="wishes-list" class="space-y-4 max-h-[470px] overflow-y-auto pr-1">
+                            <!-- Wishes rendered via JS -->
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+
+        <!-- FOOTER -->
+      <footer class="border-t border-white/10 bg-black py-10 px-4 text-center">
+            <p class="nf-logo-text text-3xl text-nfRed mb-2">NIKAHFIKS</p>
+            <p id="footer-couple" class="text-sm text-neutral-300 font-semibold mb-1">Taufiqrrahman Hamid & Misdah Parapat</p>
+            <p class="text-xs text-nfGray mb-5">Terima kasih telah menjadi bagian dari episode terindah dalam hidup kami.</p>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: AMPLOP DIGITAL (WEDDING GIFT)                                -->
+    <!-- ===================================================================== -->
+    <div id="modal-gift" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-nfCard border border-white/15 rounded-2xl max-w-md w-full p-6 relative shadow-2xl">
+            <button id="btn-close-gift" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <div class="text-center mb-6">
+                <span class="inline-block px-2.5 py-0.5 rounded bg-nfRed/20 text-nfRed text-[11px] font-bold uppercase tracking-wider mb-2">NIKAHFIKS GIFT</span>
+                <h3 class="text-2xl font-extrabold">Amplop Digital</h3>
+                <p class="text-xs text-nfGray mt-1">Doa restu Anda merupakan karunia terindah bagi kami. Namun jika ingin memberi tanda kasih, dapat melalui rekening berikut:</p>
+            </div>
+
+            <div class="space-y-3">
+                <!-- Rekening 1 -->
+                <div class="bg-neutral-900 border border-white/10 rounded-xl p-4 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] font-bold text-blue-400 uppercase tracking-wider">BANK BCA</span>
+                        <p id="rek-1-num" class="text-lg font-extrabold tracking-wider text-white mt-0.5">8830 1234 5678</p>
+                        <p id="rek-1-name" class="text-xs text-nfGray">Taufiqrrahman Hamid</p>
+                    </div>
+                    <button onclick="copyText('883012345678', 'Nomor Rekening BCA')" class="px-3 py-2 rounded-lg bg-white/10 hover:bg-nfRed text-xs font-bold transition flex items-center gap-1.5 cursor-pointer">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: LIGHTBOX GALLERY PREVIEW                                     -->
+    <!-- ===================================================================== -->
+    <div id="modal-lightbox" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="max-w-4xl w-full relative">
+            <button id="btn-close-lightbox" class="absolute -top-11 right-0 px-3 py-1.5 rounded bg-white/15 hover:bg-nfRed text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i> Tutup
+            </button>
+            <img id="lightbox-img" src="" alt="Preview" class="w-full max-h-[80vh] object-contain rounded-xl border border-white/15 bg-black">
+            <p id="lightbox-caption" class="text-center text-sm text-neutral-300 mt-3 font-medium"></p>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST NOTIFICATION (PENGGANTI ALERT)                                  -->
+    <!-- ===================================================================== -->
+    <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300">
+        <div class="bg-neutral-900/95 border border-nfRed/60 text-white px-5 py-3 rounded-full shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-nfRed"></span>
+            <span id="toast-message">Berhasil disalin!</span>
+        </div>
+    </div>
+<!-- Audio Musik Latar Pilihan -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC: AUDIO SYNTH, INTRO, STATE & INTERACTIVITY           -->
+    <!-- ===================================================================== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ===================================================================
+        // 1. DEFAULT WEDDING DATA & URL GUEST PARAMETER
+        // ===================================================================
+        const weddingData = {
+            groomShort: "Raka",
+            brideShort: "Nadya",
+            groomFull: "Raka Pratama Wijaya, S.T.",
+            brideFull: "Nadya Putri Maharani, S.Ds.",
+            dateISO: "2027-07-17",
+            venue: "The Glasshouse Venue, Jakarta Selatan"
+        };
+
+        // Ambil nama tamu dari URL (?to=NamaTamu) jika ada
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestParam = urlParams.get('to');
+        if (guestParam && guestParam.trim() !== '') {
+            document.getElementById('guest-name-display').textContent = guestParam.trim();
+            document.getElementById('rsvp-name').value = guestParam.trim();
+        }
+
+        // ===================================================================
+        // 2. WEB AUDIO API: EFEK SUARA "TA-DUM" & MUSIK LATAR ROMANTIS
+        // ===================================================================
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let ambientInterval = null;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+       function playNetflixTadum() {
+            try {
+                initAudioContext();
+                const now = audioCtx.currentTime;
+
+                // Ketukan Pertama ("Ta" - diperbesar volumenya)
+                const osc1 = audioCtx.createOscillator();
+                const gain1 = audioCtx.createGain();
+                osc1.type = 'triangle';
+                osc1.frequency.setValueAtTime(115, now);
+                osc1.frequency.exponentialRampToValueAtTime(55, now + 0.18);
+                gain1.gain.setValueAtTime(0.95, now);
+                gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                osc1.connect(gain1);
+                gain1.connect(audioCtx.destination);
+                osc1.start(now);
+                osc1.stop(now + 0.25);
+
+                // Ketukan Kedua ("Dum" - sub bass & akor dipertegas)
+                const freqs = [65.41, 130.81, 196.00, 261.63]; // C2, C3, G3, C4
+                freqs.forEach((f, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = idx === 0 ? 'sine' : 'sawtooth';
+
+                    const filter = audioCtx.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(750, now + 0.22);
+
+                    osc.frequency.setValueAtTime(f, now + 0.22);
+                    gain.gain.setValueAtTime(0.001, now + 0.22);
+                    gain.gain.linearRampToValueAtTime(idx === 0 ? 0.9 : 0.24, now + 0.28);
+                    gain.gain.exponentialRampToValueAtTime(0.0008, now + 2.6);
+
+                    osc.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + 0.22);
+                    osc.stop(now + 2.7);
+                });
+            } catch (err) {
+                console.warn('Audio intro dilewati:', err);
+            }
+        }
+
+        function playSoftPianoNote(freq, duration = 2.2) {
+            if (!audioCtx || !isMusicPlaying) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(0.06, now + 0.15);
+            gain.gain.exponentialRampToValueAtTime(0.0005, now + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.1);
+        }
+
+        const bgMusic = document.getElementById('bg-music');
+
+        function startRomanticAmbient() {
+            try {
+                if (!bgMusic) return;
+		bgMusic.volume = 1;
+                bgMusic.play().then(() => {
+                    isMusicPlaying = true;
+                    updateMusicUI();
+                }).catch(() => {
+                    isMusicPlaying = false;
+                    updateMusicUI();
+                });
+            } catch (err) {
+                console.warn('Musik latar tidak dapat diputar:', err);
+            }
+        }
+
+        function stopRomanticAmbient() {
+            if (!bgMusic) return;
+            bgMusic.pause();
+            isMusicPlaying = false;
+            updateMusicUI();
+        }
+let musicFadeInterval = null;
+
+        function fadeOutMusicAndReset() {
+            if (!bgMusic) return;
+            clearInterval(musicFadeInterval);
+
+            if (bgMusic.paused) {
+                bgMusic.currentTime = 0;
+                isMusicPlaying = false;
+                updateMusicUI();
+                return;
+            }
+
+            const stepTime = 50;
+            const totalSteps = 12; // sekitar 0.6 detik
+            const decrement = bgMusic.volume / totalSteps;
+
+            musicFadeInterval = setInterval(() => {
+                if (bgMusic.volume - decrement > 0.02) {
+                    bgMusic.volume = Math.max(0, bgMusic.volume - decrement);
+                } else {
+                    clearInterval(musicFadeInterval);
+                    bgMusic.pause();
+                    bgMusic.currentTime = 0;
+                    bgMusic.volume = 1;
+                    isMusicPlaying = false;
+                    updateMusicUI();
+                }
+            }, stepTime);
+        }
+
+        function updateMusicUI() {
+            const eq = document.getElementById('music-eq');
+            const label = document.getElementById('music-label');
+            if (isMusicPlaying) {
+                eq.classList.add('eq-playing');
+                label.textContent = 'Musik On';
+            } else {
+                eq.classList.remove('eq-playing');
+                label.textContent = 'Musik Off';
+            }
+        }
+
+        document.getElementById('btn-toggle-music').addEventListener('click', () => {
+            if (isMusicPlaying) {
+                stopRomanticAmbient();
+            } else {
+                startRomanticAmbient();
+            }
+        });
+
+        // ===================================================================
+        // 3. INTRO SEQUENCE ("TA-DUM" HURUF N BESAR -> LANGSUNG KE ISI)
+        // ===================================================================
+        const introOverlay = document.getElementById('intro-overlay');
+        const introGate = document.getElementById('intro-gate');
+        const introStage = document.getElementById('intro-animation-stage');
+        const introRibbons = document.getElementById('intro-ribbons');
+        const introGlow = document.getElementById('intro-glow');
+        const bigNLogo = document.getElementById('nikahfiks-n-logo');
+        const mainApp = document.getElementById('main-app');
+        let introTimeout = null;
+
+        function finishIntro() {
+            clearTimeout(introTimeout);
+            document.body.classList.remove('intro-locked');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            introOverlay.classList.add('opacity-0', 'pointer-events-none');
+            mainApp.classList.remove('opacity-0');
+            setTimeout(() => {
+                introOverlay.style.display = 'none';
+            }, 700);
+            startRomanticAmbient();
+        }
+
+        document.getElementById('btn-start-intro').addEventListener('click', () => {
+            // Sembunyikan layar gerbang awal, tampilkan animasi ikonik huruf N besar
+            introGate.classList.add('hidden');
+            introRibbons.classList.remove('hidden');
+            introGlow.classList.remove('hidden');
+            introStage.classList.remove('hidden');
+            bigNLogo.classList.add('animate-nf-intro-n');
+
+            // Mainkan efek suara ikonik TA-DUM
+            playNetflixTadum();
+
+            // Transisi otomatis langsung ke halaman utama setelah animasi 3.2 detik selesai
+            introTimeout = setTimeout(finishIntro, 3200);
+        });
+
+        document.getElementById('btn-skip-intro').addEventListener('click', finishIntro);
+
+        // ===================================================================
+        // 4. NAVBAR SCROLL EFFECT & LIVE COUNTDOWN
+        // ===================================================================
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 40) {
+                navbar.classList.add('bg-nfBlack/95', 'shadow-lg', 'backdrop-blur-md');
+                navbar.classList.remove('bg-gradient-to-b');
+            } else {
+                navbar.classList.remove('bg-nfBlack/95', 'shadow-lg', 'backdrop-blur-md');
+                navbar.classList.add('bg-gradient-to-b');
+            }
+        });
+
+        function updateCountdown() {
+            const targetDate = new Date(`${weddingData.dateISO}T08:00:00`).getTime();
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-mins').textContent = '00';
+                document.getElementById('cd-secs').textContent = '00';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Save to Google Calendar Button
+        document.getElementById('btn-save-calendar').addEventListener('click', () => {
+            const title = encodeURIComponent(`Pernikahan ${weddingData.groomShort} & ${weddingData.brideShort}`);
+            const details = encodeURIComponent(`Undangan Pernikahan Digital NIKAHFIKS - ${weddingData.groomFull} & ${weddingData.brideFull}`);
+            const location = encodeURIComponent(weddingData.venue);
+            const cleanDate = weddingData.dateISO.replace(/-/g, '');
+            const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${cleanDate}T010000Z/${cleanDate}T070000Z&details=${details}&location=${location}`;
+            window.open(gcalUrl, '_blank', 'noopener,noreferrer');
+            showToast('Membuka Google Calendar...');
+        });
+
+        // ===================================================================
+        // 5. RSVP & WISHES FEED (PERSISTENT IN LOCALSTORAGE)
+        // ===================================================================
+        const INITIAL_WISHES = [];
+
+        let wishes = JSON.parse(localStorage.getItem('nikahfiks_wishes_clean')) || INITIAL_WISHES;
+
+        function renderWishes() {
+            const listEl = document.getElementById('wishes-list');
+            const countEl = document.getElementById('wishes-count');
+            countEl.textContent = `${wishes.length} Ucapan`;
+
+            listEl.innerHTML = wishes.map(item => {
+                const isHadir = item.status === 'Hadir';
+                const badgeClass = isHadir 
+                    ? 'bg-nfGreen/15 text-nfGreen border-nfGreen/30' 
+                    : 'bg-neutral-700/40 text-neutral-300 border-neutral-600';
+                const initial = item.name.charAt(0).toUpperCase();
+
+                return `
+                    <div class="bg-neutral-900/90 border border-white/10 rounded-xl p-4 transition hover:border-white/20">
+                        <div class="flex items-start justify-between gap-3 mb-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-md bg-nfRed flex items-center justify-center font-extrabold text-sm text-white shrink-0">
+                                    ${initial}
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-white">${escapeHTML(item.name)}</h4>
+                                    <span class="text-[11px] text-nfGray">${escapeHTML(item.guests)} • ${escapeHTML(item.time)}</span>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeClass}">
+                                ${isHadir ? '✓ Hadir' : 'Berhalangan'}
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-neutral-200 leading-relaxed pl-12">
+                            "${escapeHTML(item.message)}"
+                        </p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+            }[tag]));
+        }
+
+        renderWishes();
+
+        document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('rsvp-name').value.trim();
+            const status = document.getElementById('rsvp-status').value;
+            const guests = document.getElementById('rsvp-guests').value;
+            const message = document.getElementById('rsvp-message').value.trim();
+
+            if (!name || !message) return;
+
+            wishes.unshift({
+                name,
+                status,
+                guests,
+                message,
+                time: "Baru saja"
+            });
+
+            const closingCard = document.getElementById('rsvp-closing-card');
+            const closingTitle = document.getElementById('closing-guest-title');
+            closingTitle.textContent = `Terima Kasih, ${name}!`;
+            closingCard.classList.remove('hidden');
+            closingCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            localStorage.setItem('nikahfiks_wishes_clean', JSON.stringify(wishes));
+            renderWishes();
+            e.target.reset();
+            showToast('Terima kasih! Konfirmasi & ucapan Anda telah tayang.');
+        });
+	function openCoverScreen() {
+            clearTimeout(introTimeout);
+	document.body.classList.add('intro-locked');
+            fadeOutMusicAndReset();
+
+            introOverlay.style.display = 'flex';
+            introOverlay.classList.add('opacity-0');
+            introOverlay.classList.remove('pointer-events-none');
+
+            introGate.classList.remove('hidden');
+            introStage.classList.add('hidden');
+            introRibbons.classList.add('hidden');
+            introGlow.classList.add('hidden');
+            bigNLogo.classList.remove('animate-nf-intro-n');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    introOverlay.classList.remove('opacity-0');
+                    mainApp.classList.add('opacity-0');
+                });
+            });
+        }
+
+        document.getElementById('btn-back-to-cover').addEventListener('click', openCoverScreen);
+
+        const galleryBackBtn = document.getElementById('btn-gallery-back-to-cover');
+        if (galleryBackBtn) {
+            galleryBackBtn.addEventListener('click', openCoverScreen);
+        }
+
+        // ===================================================================
+        // 6. MODALS (AMPLOP DIGITAL, LIGHTBOX, CUSTOMIZER) & CLIPBOARD
+        // ===================================================================
+        const modalGift = document.getElementById('modal-gift');
+        document.getElementById('btn-open-gift').addEventListener('click', () => modalGift.classList.remove('hidden'));
+        document.getElementById('btn-open-gift-2').addEventListener('click', () => modalGift.classList.remove('hidden'));
+        document.getElementById('btn-close-gift').addEventListener('click', () => modalGift.classList.add('hidden'));
+
+        // Clipboard Copy Helper (Safe for iFrame)
+        window.copyText = function(text, label) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`${label} berhasil disalin!`);
+        };
+
+        // Gallery Lightbox
+        const modalLightbox = document.getElementById('modal-lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                lightboxImg.src = img.src;
+                lightboxCaption.textContent = item.getAttribute('data-caption') || '';
+                modalLightbox.classList.remove('hidden');
+            });
+        });
+
+        document.getElementById('btn-close-lightbox').addEventListener('click', () => modalLightbox.classList.add('hidden'));
+        modalLightbox.addEventListener('click', (e) => {
+            if (e.target === modalLightbox) modalLightbox.classList.add('hidden');
+        });
+
+        // Toast Helper
+        let toastTimeout = null;
+        function showToast(msg) {
+            const toastBox = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            toastBox.classList.remove('opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBox.classList.add('opacity-0');
+            }, 3000);
+        }
+
+    </script>
+</body>
+</html>
